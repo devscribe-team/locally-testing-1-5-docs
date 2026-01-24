@@ -1,0 +1,155 @@
+---
+title: README Overview
+icon: book
+---
+---
+title: Prerequisites
+icon: book
+---
+---
+title: README Overview
+icon: book
+---
+
+## DevScribe Frontend
+
+Next.js-based frontend for DevScribe, a documentation platform that enables teams to create, manage, and publish technical documentation.
+
+## Tech Stack
+
+- **Framework**: Next.js 15.3 with App Router and React 19
+- **Styling**: Tailwind CSS 4 with Radix UI components
+- **Rich Text Editing**: Tiptap and ProseMirror for block-based editing
+- **Content**: MDX with Content Collections for static content
+- **Code Highlighting**: Shiki with syntax highlighting support
+- **Authentication**: Supabase Auth with SSR
+- **Package Manager**: npm
+
+## Prerequisites
+
+<Callout type="info">
+Before getting started, make sure you have the following installed:
+
+- Node.js 18 or higher
+- npm or Bun
+- A Supabase account for authentication
+</Callout>
+
+## Installation
+
+<CodeSnippet language="bash" title="Install dependencies">
+npm install
+</CodeSnippet>
+
+## Environment Setup
+
+Create a `.env.local` file in the root directory:
+
+<CodeSnippet language="bash" title=".env.local">
+{`NEXT_PUBLIC_DEVSCRIBE_BACKEND_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key`}
+</CodeSnippet>
+
+<Callout type="warning">
+**Important**: For OAuth (Google/GitHub) to work properly, use `http://127.0.0.1:8000` exactly as shown, not `localhost`. The backend URL is case-sensitive.
+</Callout>
+
+## Development
+
+<CodeSnippet language="bash" title="Start development server">
+npm run dev
+</CodeSnippet>
+
+<Callout type="success">
+The application runs on `http://localhost:3000` by default.
+</Callout>
+
+## Available Scripts
+
+<CodeGroup>
+  <CodeSnippet language="bash" title="Development">
+    npm run dev
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="Build">
+    npm run build
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="Production">
+    npm run start
+  </CodeSnippet>
+</CodeGroup>
+
+<CodeGroup>
+  <CodeSnippet language="bash" title="Linting">
+    npm run lint
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="Fix Linting">
+    npm run lint:fix
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="Type Check">
+    npm run type
+  </CodeSnippet>
+</CodeGroup>
+
+<CodeGroup>
+  <CodeSnippet language="bash" title="Format">
+    npm run format:fix
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="Analyze">
+    npm run analyze
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="Clean">
+    npm run clean
+  </CodeSnippet>
+  
+  <CodeSnippet language="bash" title="CI Check">
+    npm run ci:check
+  </CodeSnippet>
+</CodeGroup>
+
+## Project Structure
+
+<CodeSnippet language="text" showLineNumbers={true}>
+{`src/
+├── app/                    # Next.js app router pages
+│   ├── (auth)/            # Authentication routes
+│   ├── (dashboard)/       # Dashboard and editor routes
+│   └── (landing)/         # Marketing pages
+├── components/            # React components
+│   ├── ui/               # Base UI components (Radix)
+│   ├── block-editor/     # Block editor components
+│   ├── tiptap-*/         # Tiptap editor extensions
+│   └── mdx/              # MDX rendering components
+├── features/             # Feature-specific logic
+│   ├── auth/            # Authentication
+│   ├── editor/          # Editor functionality
+│   ├── generation/      # Content generation
+│   └── database/        # Database utilities
+├── hooks/               # Custom React hooks
+├── lib/                 # Utility functions
+└── styles/             # Global styles`}
+</CodeSnippet>
+
+## Key Features
+
+- **Block-Based Editor**: Rich text editing with Tiptap and ProseMirror
+- **MDX Support**: Write and render MDX content withcode highlighting
+- **Platform Management**: Multi-platform documentation projects
+- **Content Generation**: AI-powered documentation generation
+- **OAuth Integration**: Sign in with Google or GitHub
+- **Theme Support**: Light and dark mode with next-themes
+- **Responsive UI**: Mobile-friendly interface
+
+## Troubleshooting
+
+<Callout type="error">
+**Google/GitHub OAuth doesn't work**
+
+Ensure `NEXT_PUBLIC_DEVSCRIBE_BACKEND_URL=http://127.0.0.1:8000` in your `.env` file (not localhost)
+</Callout>
